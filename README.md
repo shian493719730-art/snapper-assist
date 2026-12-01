@@ -7,8 +7,9 @@
   <p>Select → refine → review → replace. Stay in the app where the idea started.</p>
   <p>Relevant methods for the task. Room for your preferred way of thinking.</p>
   <p>
-    <a href="https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.0-beta.1">Download the beta</a> ·
-    <a href="docs/install.md">Install & AI setup</a> ·
+    <a href="https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.5-beta.1">Download the beta</a> ·
+    <a href="docs/install.md">Installation</a> ·
+    <a href="docs/claude-api.md">First Claude API key</a> ·
     <a href="docs/testing.md">Test & report a bug</a> ·
     <a href="README.zh-CN.md">简体中文</a>
   </p>
@@ -81,7 +82,7 @@ The helper edits the request you plan to send. It does not perform the selected 
 2. Enable that copy in **System Settings → Privacy & Security → Accessibility**.
 3. Select a short, non-sensitive test request in TextEdit. Choose **⋯ → 使用本地草稿** to try a local draft without sending a model request.
 
-Open **S → AI 连接… → Claude · Anthropic 官方 API** to connect your own Anthropic key. The key stays in macOS Keychain. If an editor does not provide its selection, copy the text and use **S → 处理已复制文字**, then click **Claude 完善** to refine. Copy the result back to your editor. This copied-text path works without Accessibility permission. Shared AI is available by invitation and its hosted billing is currently off. The interface uses Chinese labels. [Setup](docs/install.md).
+Open **S → AI 连接… → Claude · Anthropic 官方 API** to connect your own Anthropic key. The key stays in macOS Keychain. If an editor does not provide its selection, copy the text and use **S → 处理已复制文字**, then click **Claude 完善** to refine. Copy the result back to your editor. This copied-text path works without Accessibility permission. Shared AI is available by invitation and its hosted billing is currently off. The interface uses Chinese labels. [Step-by-step Claude API guide](docs/claude-api.md).
 
 ## Stay in control
 

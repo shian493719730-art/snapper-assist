@@ -27,7 +27,7 @@
 
 ## AI 功能
 
-在 **S → AI 连接… → Claude · Anthropic 官方 API** 可使用自己的 Anthropic 密钥。密钥仅保存在系统钥匙串中。点击 **Claude 完善** 后才发起请求，可能由 Anthropic 计费。
+在 **S → AI 连接… → Claude · Anthropic 官方 API** 可使用自己的 Anthropic 密钥。密钥仅保存在系统钥匙串中。点击 **Claude 完善** 后才发起请求，可能由 Anthropic 计费。[查看从申请密钥到验证连接的零基础教程](claude-api.zh-CN.md)。
 
 0.10 默认使用共享 AI。**朋友无需安装 Codex、配置 API 或复制维护者密钥。** 打开 **AI 连接… → 共享 AI · 邀请码**，粘贴维护者单独提供的邀请码并保存。完整步骤见[共享 AI 说明](shared-ai.zh-CN.md)。
 

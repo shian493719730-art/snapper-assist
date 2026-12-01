@@ -6,7 +6,7 @@
   <p><strong>随手一句，变成更完整的 AI 请求。</strong></p>
   <p>选中草稿 → AI 完善 → 检查后原位替换。留在你正在用的软件里。</p>
   <p>按任务选方法，也保留你习惯的思考方式。</p>
-  <p><a href="https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.0-beta.1">下载内测版</a> · <a href="docs/install.zh-CN.md">安装与 AI 配置</a> · <a href="docs/testing.zh-CN.md">测试与反馈</a> · <a href="README.md">English</a></p>
+  <p><a href="https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.5-beta.1">下载内测版</a> · <a href="docs/install.zh-CN.md">安装指南</a> · <a href="docs/claude-api.zh-CN.md">API 密钥零基础教程</a> · <a href="docs/testing.zh-CN.md">测试与反馈</a> · <a href="README.md">English</a></p>
   <p>macOS 26+ · Apple 芯片 · 原生 Swift / AppKit · MIT</p>
 </div>
 
@@ -76,7 +76,7 @@
 2. 在“系统设置 → 隐私与安全性 → 辅助功能”中启用这份应用。
 3. 在文本编辑中选择无敏感测试文字，用 **⋯ → 使用本地草稿** 测试，无需发送模型请求。
 
-在菜单栏 **S → AI 连接… → Claude · Anthropic 官方 API** 可配置自己的密钥，密钥存入系统钥匙串。若编辑器无法传出选区，复制文字后点 **S → 处理已复制文字 → Claude 完善**，将结果粘回原编辑器。手动复制入口无需辅助功能。共享 AI 仍可使用邀请码连接，目前托管生成的真实扣费关闭。[设置说明](docs/install.zh-CN.md)。
+在菜单栏 **S → AI 连接… → Claude · Anthropic 官方 API** 可配置自己的密钥，密钥存入系统钥匙串。若编辑器无法传出选区，复制文字后点 **S → 处理已复制文字 → Claude 完善**，将结果粘回原编辑器。手动复制入口无需辅助功能。共享 AI 仍可使用邀请码连接，目前托管生成的真实扣费关闭。[从零申请并导入 API 密钥](docs/claude-api.zh-CN.md)。
 
 ## 细节也由你掌控
 

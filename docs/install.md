@@ -34,7 +34,7 @@ Copy the highlighted text and click **menu-bar S → 处理已复制文字**. Re
 
 ## AI mode
 
-Choose **S → AI 连接… → Claude · Anthropic 官方 API** to save your own Anthropic key in macOS Keychain. Clicking **Claude 完善** sends the selected or explicitly loaded text to Anthropic, which may bill your API account.
+Choose **S → AI 连接… → Claude · Anthropic 官方 API** to save your own Anthropic key in macOS Keychain. Clicking **Claude 完善** sends the selected or explicitly loaded text to Anthropic, which may bill your API account. [Create a key, save it, and test your first request](claude-api.md).
 
 0.10 defaults to shared AI: friends do not need Codex, an API key, or the maintainer's login. Choose **AI 连接… → 共享 AI · 邀请码**, paste a private invitation from the maintainer, and click **保存连接**.
 
