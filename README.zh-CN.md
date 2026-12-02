@@ -1,4 +1,4 @@
-> **0.10.5 内测版**支持自带 Claude API 密钥、处理已复制文字，并修复 AI 改写阶段的浮窗闪退。[下载新版](https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.5-beta.1)
+> **0.10.6 内测版**在「AI 连接」窗口加入 Claude API 三步教程、密钥申请和额度入口。[下载新版](https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.6-beta.1)
 
 <div align="center">
   <img src="assets/icon.svg" width="96" alt="Snapper Assist 图标">
@@ -6,7 +6,7 @@
   <p><strong>随手一句，变成更完整的 AI 请求。</strong></p>
   <p>选中草稿 → AI 完善 → 检查后原位替换。留在你正在用的软件里。</p>
   <p>按任务选方法，也保留你习惯的思考方式。</p>
-  <p><a href="https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.5-beta.1">下载内测版</a> · <a href="docs/install.zh-CN.md">安装指南</a> · <a href="docs/claude-api.zh-CN.md">API 密钥零基础教程</a> · <a href="docs/testing.zh-CN.md">测试与反馈</a> · <a href="README.md">English</a></p>
+  <p><a href="https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.6-beta.1">下载内测版</a> · <a href="docs/install.zh-CN.md">安装指南</a> · <a href="docs/claude-api.zh-CN.md">API 密钥零基础教程</a> · <a href="docs/testing.zh-CN.md">测试与反馈</a> · <a href="README.md">English</a></p>
   <p>macOS 26+ · Apple 芯片 · 原生 Swift / AppKit · MIT</p>
 </div>
 
@@ -72,7 +72,7 @@
 
 ## 先试起来
 
-1. [下载 Apple 芯片内测 ZIP](https://github.com/shian493719730-art/snapper-assist/releases/download/v0.10.5-beta.1/Snapper-Assist-0.10.5-macOS26-arm64-beta.zip)，解压后将 **Snapper Assist.app** 移到“应用程序”。
+1. [下载 Apple 芯片内测 ZIP](https://github.com/shian493719730-art/snapper-assist/releases/download/v0.10.6-beta.1/Snapper-Assist-0.10.6-macOS26-arm64-beta.zip)，解压后将 **Snapper Assist.app** 移到“应用程序”。
 2. 在“系统设置 → 隐私与安全性 → 辅助功能”中启用这份应用。
 3. 在文本编辑中选择无敏感测试文字，用 **⋯ → 使用本地草稿** 测试，无需发送模型请求。
 

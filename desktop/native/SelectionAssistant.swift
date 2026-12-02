@@ -178,6 +178,8 @@ final class SelectionAssistant: NSObject, NSApplicationDelegate, NSMenuDelegate,
     var forgetInviteButton: NSButton?
     var sharedModeChoice: NSPopUpButton?
     var sharedStatusLabel: NSTextField?
+    private var claudeSetupSteps: NSStackView?
+    private var claudeTestStep: NSStackView?
     var requestID = UUID()
     var undoRecord: (target: AXSelectionTarget, plan: EditPlan, strategy: String, originalSize: CGSize?)?
     var lastUndoDiagnostics: [String: Any] = [:]
@@ -918,7 +920,7 @@ final class SelectionAssistant: NSObject, NSApplicationDelegate, NSMenuDelegate,
     @objc func showSharedAISettings() {
         if let sharedWindow { sharedWindow.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true); return }
         cancelRefinement(); mode = .about; panel.orderOut(nil)
-        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 430), styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 478), styleMask: [.titled, .closable], backing: .buffered, defer: false)
         window.title = "AI 连接"; window.isReleasedWhenClosed = false; window.delegate = self
         let content = NSVisualEffectView(); content.material = .windowBackground; content.state = .active; window.contentView = content
         let layout = NSStackView(); layout.orientation = .vertical; layout.alignment = .leading; layout.spacing = 14; layout.translatesAutoresizingMaskIntoConstraints = false
@@ -930,6 +932,22 @@ final class SelectionAssistant: NSObject, NSApplicationDelegate, NSMenuDelegate,
         choice.selectItem(at: aiConnectionMode == "claude" ? 2 : aiConnectionMode == "local" ? 1 : 0)
         choice.target = self; choice.action = #selector(updateAIConnectionFields)
         sharedModeChoice = choice; layout.addArrangedSubview(choice)
+
+        let links = NSStackView(views: [
+            button("申请 API 密钥", #selector(openClaudeAPIKeys), symbol: "arrow.up.right"),
+            button("查看额度", #selector(openClaudeAPIBilling), symbol: "arrow.up.right")
+        ])
+        links.spacing = 8
+        let setup = claudeGuideSection([
+            label("1. 申请密钥", size: 13, color: .labelColor, weight: .semibold),
+            label("在 Anthropic 控制台登录，点「Create key」，复制整串密钥。", size: 12),
+            links,
+            label("2. 粘贴并保存", size: 13, color: .labelColor, weight: .semibold),
+            label("把密钥贴到下方，点击「保存连接」。密钥会存入 macOS 钥匙串。", size: 12)
+        ])
+        claudeSetupSteps = setup
+        layout.addArrangedSubview(setup)
+
         let invite = NSSecureTextField(); invite.placeholderString = "粘贴邀请码"; invite.setAccessibilityLabel("邀请码")
         let key = NSSecureTextField(); key.placeholderString = "粘贴 Anthropic API 密钥"; key.setAccessibilityLabel("Claude API 密钥")
         for field in [invite, key] {
@@ -945,18 +963,49 @@ final class SelectionAssistant: NSObject, NSApplicationDelegate, NSMenuDelegate,
         actions.addArrangedSubview(forgetInvite); actions.addArrangedSubview(forgetClaude); layout.addArrangedSubview(actions)
         let state = label("", size: 12)
         state.preferredMaxLayoutWidth = 412; sharedStatusLabel = state; layout.addArrangedSubview(state)
+        let test = claudeGuideSection([
+            label("3. 用短句试用", size: 13, color: .labelColor, weight: .semibold),
+            label("复制一句测试文字，再点菜单栏 S → 处理已复制文字 → Claude 完善。选文会发送给 Anthropic，可能产生费用。", size: 12),
+            button("完整新手教程", #selector(openClaudeAPIGuide), symbol: "arrow.up.right")
+        ])
+        claudeTestStep = test
+        layout.addArrangedSubview(test)
         sharedWindow = window; updateAIConnectionFields()
         window.center(); window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
     }
+    private func claudeGuideSection(_ views: [NSView]) -> NSStackView {
+        let guide = NSStackView(views: views)
+        guide.orientation = .vertical
+        guide.alignment = .leading
+        guide.spacing = 5
+        for case let field as NSTextField in views {
+            field.preferredMaxLayoutWidth = 412
+            field.widthAnchor.constraint(lessThanOrEqualToConstant: 412).isActive = true
+        }
+        return guide
+    }
+
+    @objc private func openClaudeAPIKeys() {
+        NSWorkspace.shared.open(URL(string: "https://platform.claude.com/settings/keys")!)
+    }
+    @objc private func openClaudeAPIBilling() {
+        NSWorkspace.shared.open(URL(string: "https://platform.claude.com/settings/billing")!)
+    }
+    @objc private func openClaudeAPIGuide() {
+        NSWorkspace.shared.open(URL(string: "https://github.com/shian493719730-art/snapper-assist/blob/main/docs/claude-api.zh-CN.md")!)
+    }
+
     @objc func updateAIConnectionFields() {
         sharedSettingsTask?.cancel()
         let choice = sharedModeChoice?.indexOfSelectedItem
         sharedCodeField?.isHidden = choice != 0; forgetInviteButton?.isHidden = choice != 0
         claudeKeyField?.isHidden = choice != 2; forgetClaudeButton?.isHidden = choice != 2
+        claudeSetupSteps?.isHidden = choice != 2
+        claudeTestStep?.isHidden = choice != 2
         if choice == 2 {
             let configured = ClaudeCredential.savedKey() != nil
             claudeKeyField?.placeholderString = configured ? "已保存密钥；留空继续使用" : "粘贴 Anthropic API 密钥"
-            sharedStatusLabel?.stringValue = "使用 \(ClaudeRefinement.name)。密钥存入系统钥匙串。\n只有你点击「Claude 完善」才会发送选文并可能产生费用。"
+            sharedStatusLabel?.stringValue = "使用 \(ClaudeRefinement.name)。保存只会更新本机设置。"
         } else if choice == 1 {
             sharedStatusLabel?.stringValue = "使用本机已有的兼容 Codex 登录。"
         } else {
@@ -988,7 +1037,7 @@ final class SelectionAssistant: NSObject, NSApplicationDelegate, NSMenuDelegate,
                 UserDefaults.standard.set("claude", forKey: "ai-connection-mode")
                 claudeKeyField?.stringValue = ""
                 updateAIConnectionFields()
-                sharedStatusLabel?.stringValue = "已选择 \(ClaudeRefinement.name)。返回原应用，选中文字后点击「Claude 完善」。"
+                sharedStatusLabel?.stringValue = "已在本机保存连接。按第 3 步试用，确认密钥可用。"
             } catch { sharedStatusLabel?.stringValue = error.localizedDescription }
             return
         }
@@ -1016,6 +1065,7 @@ final class SelectionAssistant: NSObject, NSApplicationDelegate, NSMenuDelegate,
         let window = notification.object as? NSWindow
         if window === sharedWindow {
             sharedSettingsTask?.cancel(); sharedWindow = nil
+            claudeSetupSteps = nil; claudeTestStep = nil
             mode = setupWindow?.isVisible == true ? .about : .hidden
         } else if window === setupWindow {
             setupWindow = nil

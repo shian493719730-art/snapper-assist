@@ -1,4 +1,4 @@
-> **0.10.5 beta is available.** Bring your own Claude API key, use copied text when an editor does not expose its selection, and review edits before applying. [Download](https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.5-beta.1)
+> **0.10.6 beta** adds a step-by-step Claude API setup guide and official links inside **AI Connections**. [Download](https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.6-beta.1)
 
 <div align="center">
   <img src="assets/icon.svg" width="96" alt="Snapper Assist icon">
@@ -7,7 +7,7 @@
   <p>Select → refine → review → replace. Stay in the app where the idea started.</p>
   <p>Relevant methods for the task. Room for your preferred way of thinking.</p>
   <p>
-    <a href="https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.5-beta.1">Download the beta</a> ·
+    <a href="https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.6-beta.1">Download the beta</a> ·
     <a href="docs/install.md">Installation</a> ·
     <a href="docs/claude-api.md">First Claude API key</a> ·
     <a href="docs/testing.md">Test & report a bug</a> ·
@@ -78,7 +78,7 @@ The helper edits the request you plan to send. It does not perform the selected 
 
 ## Get started
 
-1. [Download the Apple-silicon beta ZIP](https://github.com/shian493719730-art/snapper-assist/releases/download/v0.10.5-beta.1/Snapper-Assist-0.10.5-macOS26-arm64-beta.zip), unzip it, and move **Snapper Assist.app** into Applications.
+1. [Download the Apple-silicon beta ZIP](https://github.com/shian493719730-art/snapper-assist/releases/download/v0.10.6-beta.1/Snapper-Assist-0.10.6-macOS26-arm64-beta.zip), unzip it, and move **Snapper Assist.app** into Applications.
 2. Enable that copy in **System Settings → Privacy & Security → Accessibility**.
 3. Select a short, non-sensitive test request in TextEdit. Choose **⋯ → 使用本地草稿** to try a local draft without sending a model request.
 

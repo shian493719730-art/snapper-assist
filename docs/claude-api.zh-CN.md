@@ -1,6 +1,6 @@
 # 从零导入 Claude API 密钥
 
-[English](claude-api.md) · [下载 Snapper Assist 0.10.5 内测版](https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.5-beta.1) · [安装指南](install.zh-CN.md)
+[English](claude-api.md) · [下载 Snapper Assist 内测版](https://github.com/shian493719730-art/snapper-assist/releases) · [安装指南](install.zh-CN.md)
 
 用一条自己编的短句走完流程。**API 密钥**是一串像密码的凭据，授权 Snapper Assist 使用你在 Anthropic 的 API 账户。API 用量单独记录并可能扣费，先在控制台确认你的组织和可用额度。[Claude API 账单说明](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage)
 
@@ -18,7 +18,7 @@
 2. 在「选择 AI 连接」下拉菜单中选 **Claude · Anthropic 官方 API**。
 3. 把刚才复制的密钥贴进 **粘贴 Anthropic API 密钥** 输入框，点 **保存连接**。这个模式直接使用官方 Anthropic 服务，模型为 **Claude Sonnet 5.5**，只需填写密钥。银子等第三方中转站密钥无法用于这个入口。
 
-**完成标志**：窗口显示「已选择 Claude Sonnet 5.5」，再次打开设置可看到「已保存密钥；留空继续使用」。密钥保存在 macOS 钥匙串。**此时只完成了本地保存，服务是否接受这把密钥要到第 3 步才知道。**
+**完成标志**：0.10.6 会显示「已在本机保存连接」。0.10.5 显示「已选择 Claude Sonnet 5.5」。再次打开设置可看到「已保存密钥；留空继续使用」。密钥保存在 macOS 钥匙串。**此时只完成了本地保存，服务是否接受这把密钥要到第 3 步才知道。**
 
 ## 3. 用一条短句验证连接
 

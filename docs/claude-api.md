@@ -1,6 +1,6 @@
 # Connect your first Claude API key
 
-[简体中文](claude-api.zh-CN.md) · [Download Snapper Assist 0.10.5 beta](https://github.com/shian493719730-art/snapper-assist/releases/tag/v0.10.5-beta.1) · [Installation guide](install.md)
+[简体中文](claude-api.zh-CN.md) · [Download Snapper Assist beta](https://github.com/shian493719730-art/snapper-assist/releases) · [Installation guide](install.md)
 
 An **API key** is a password-like credential that lets Snapper Assist make requests on your Anthropic API account. Check your organization's available credits before trying a request. [Claude API billing](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage)
 
@@ -16,7 +16,7 @@ An **API key** is a password-like credential that lets Snapper Assist make reque
 2. Select **Claude · Anthropic 官方 API** (official API) from the connection dropdown.
 3. Paste the key in **粘贴 Anthropic API 密钥** (paste Anthropic API key), then click **保存连接** (Save connection). This mode uses the official Anthropic service and Claude Sonnet 5.5. A third-party gateway key won't work in this field.
 
-The window displays **已选择 Claude Sonnet 5.5**. The key is saved in macOS Keychain. Saving it checks local setup. Anthropic authenticates the key when you run a request.
+In 0.10.6 the window displays **已在本机保存连接** (connection saved locally). In 0.10.5 it displays **已选择 Claude Sonnet 5.5**. The key is saved in macOS Keychain. Saving it checks local setup. Anthropic authenticates the key when you run a request.
 
 ## 3. Test with a harmless sentence
 
