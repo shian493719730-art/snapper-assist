@@ -1,0 +1,1 @@
+bf66a0a745519ca3b3d29f41ed888ceaf1af75579632e4efe20445a3b94009ed  Snapper-Assist-0.10.6-macOS26-arm64-beta.zip

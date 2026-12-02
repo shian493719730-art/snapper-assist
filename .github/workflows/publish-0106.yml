@@ -1,0 +1,23 @@
+name: Publish Snapper Assist 0.10.6 beta
+on:
+  push:
+    branches: [release-assets/snapper-assist-0.10.6-beta.1]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'shian493719730-art/snapper-assist'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish the tested macOS build
+        working-directory: release-payload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          gh release create v0.10.6-beta.1 Snapper-Assist-0.10.6-macOS26-arm64-beta.zip SHA256SUMS.txt --target 990ce8e3d33448d677730334ed37b35a3462e8e5 --prerelease --title 'Snapper Assist 0.10.6 beta' --notes-file RELEASE-NOTES.md
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/v0.10.6-beta.1" --jq .object.sha)" = 990ce8e3d33448d677730334ed37b35a3462e8e5
